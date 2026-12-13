@@ -7,13 +7,13 @@ use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
-    // tampilkan halaman login
+   
     public function showLogin()
     {
         return view('auth.login');
     }
 
-    // proses login
+   
     public function login(Request $request)
     {
         $kredensial = $request->validate([
@@ -21,7 +21,7 @@ class AuthController extends Controller
             'password' => 'required',
         ]);
 
-        // Auth::attempt cek email + password (password dicocokkan dengan hash di database)
+       
         if (Auth::attempt($kredensial)) {
             $request->session()->regenerate();
             return redirect()->intended(route('obat.index'));
@@ -30,7 +30,7 @@ class AuthController extends Controller
         return back()->withErrors(['email' => 'Email atau password salah.'])->onlyInput('email');
     }
 
-    // proses logout
+    
     public function logout(Request $request)
     {
         Auth::logout();
